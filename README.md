@@ -1,8 +1,11 @@
-# Lean 4 Formalizations — Economics, Game Theory & Decision Theory
+# Lean 4 Formalizations
 
-Machine-checked formalizations of 16 theorems spanning social choice, mechanism
-design, game theory, probability/concentration, and mathematical finance, written
-in **Lean 4** against **Mathlib**.
+Machine-checked theorem formalizations written in **Lean 4** against **Mathlib**.
+This is the home for the AB Support fleet's Lean proof library — new domains are
+added here over time.
+
+**Batch 1 (this release): 16 theorems** spanning social choice, mechanism design,
+game theory, probability/concentration, and mathematical finance.
 
 Every proof in this repository is:
 
@@ -16,7 +19,7 @@ and critique. **Corrections and prior-art pointers are very welcome** — see
 [Prior art & novelty](#prior-art--novelty) below, where we are deliberately
 conservative about what we claim.
 
-## Contents
+## Contents — Batch 1
 
 | Domain | File | Theorem |
 |--------|------|---------|
