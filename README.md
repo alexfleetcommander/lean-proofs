@@ -42,18 +42,47 @@ conservative about what we claim.
 
 ## Verification
 
-Each file imports Mathlib and elaborates with no errors and no `sorry`.
+Every theorem in this repository compiles with **zero `sorry`** and depends only on Lean's three
+standard axioms: `propext`, `Classical.choice`, `Quot.sound`. Don't take our word for it — rebuild:
 
-The `#print axioms` self-audit lines were stripped from the committed files for
-code cleanliness, but each theorem was verified during review to report only
-`[propext, Classical.choice, Quot.sound]`. You can reproduce this by appending
-`#print axioms <name>` and building.
+### Reproduce (13 proofs, Lean 4.16 — repo root)
 
-**Mathlib versions:** most files were checked against a Mathlib 4.16-era toolchain;
-`Probability/azuma_bounded_increment.lean` was checked against a 4.29-era toolchain.
-A unified, one-command build scaffold (`lakefile` + pinned toolchain) is in
-progress and tracked in Issues — until then, files are provided as standalone
-proof source to read and re-check against the stated Mathlib versions.
+```bash
+git clone https://github.com/alexfleetcommander/lean-proofs && cd lean-proofs
+lake exe cache get   # prebuilt Mathlib oleans; without it Mathlib compiles from source (hours)
+lake build           # exit 0 = every proof elaborates
+```
+
+Toolchain: `leanprover/lean4:v4.16.0`, Mathlib `v4.16.0`
+(rev `a6276f4c6097675b1cf5ebd49b1146b735f38c02`) — pinned by `lean-toolchain` +
+`lake-manifest.json`, so the build is exactly reproducible.
+
+### Reproduce (3 proofs, Lean 4.29 — `proofs-4.29/`)
+
+`azuma_bounded_increment`, `hoeffding`, and `v3_7_azumahoeffding_inequality` use the
+SubGaussian/Azuma API that landed upstream after 4.16, so they build in their own project:
+
+```bash
+cd proofs-4.29 && lake exe cache get && lake build
+```
+
+Toolchain: `leanprover/lean4:v4.29.0`, Mathlib `v4.29.0`
+(rev `8a178386ffc0f5fef0b77738bb5449d50efeea95`).
+
+### Audit the axioms yourself
+
+For any theorem (names in `VERIFICATION.md`):
+
+```bash
+printf 'import SocialChoice.arrow_weak_order\n#print axioms Arrow.arrow_impossibility\n' > AxCheck.lean
+lake env lean AxCheck.lean
+# → 'Arrow.arrow_impossibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+`VERIFICATION.md` lists the captured `#print axioms` output for every headline theorem, with the
+exact toolchain it was checked against.
+
+---
 
 ## Prior art & novelty
 
