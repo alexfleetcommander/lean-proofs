@@ -4,7 +4,7 @@ import Mathlib.Data.Finset.Card
 import Mathlib.Logic.Function.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FinCases
-import ArrowImpossibility
+import Support.ArrowImpossibility
 
 set_option linter.unusedSectionVars false
 

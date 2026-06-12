@@ -4,7 +4,7 @@ package «leanProofs» where
 require mathlib from git "https://github.com/leanprover-community/mathlib4.git" @ "v4.16.0"
 @[default_target]
 lean_lib «Proofs416» where
-  roots := #[`Proofs416, `ArrowImpossibility, `SensParadox,
+  roots := #[`Support.ArrowImpossibility, `Support.SensParadox,
     `Finance.ftap,
     `GameTheory.minimax, `GameTheory.no_free_lunch, `GameTheory.price_of_anarchy,
     `MechanismDesign.myerson_satterthwaite, `MechanismDesign.revelation_principle,

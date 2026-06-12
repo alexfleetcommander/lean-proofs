@@ -1,4 +1,4 @@
-import SensParadox
+import Support.SensParadox
 import Mathlib.Logic.Relation
 
 namespace SensGeneral

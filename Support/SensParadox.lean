@@ -1,4 +1,4 @@
-import ArrowImpossibility
+import Support.ArrowImpossibility
 
 namespace SensParadox
 open Arrow
