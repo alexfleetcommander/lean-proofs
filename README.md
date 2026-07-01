@@ -90,7 +90,14 @@ We want to be precise and **avoid overclaiming**. For the subset where we have
 completed a careful prior-art survey across Mizar / Isabelle/HOL / Coq / Lean 3 / Lean 4:
 
 - **No formalization known in any proof assistant** (to our knowledge, as of our survey):
-  Median Voter Theorem · Myerson–Satterthwaite theorem · Revelation Principle.
+  Median Voter Theorem · Myerson–Satterthwaite theorem.
+- **A prior Lean formalization exists (of a different variant):** the Revelation Principle
+  has a Bayesian (Myerson) formalization in Lean 4 — `RevelationPrinciple.lean` in
+  `elazarg/GameTheory`, dated 2026-03-02, predating this repo. Our file formalizes the
+  *dominant-strategy* variant (a dominant-strategy equilibrium induces a strategy-proof
+  direct mechanism); it is a distinct result, but we make **no firstness claim** for it
+  pending a fuller survey. (Prior-art pointer contributed by Elazar Gershuni — exactly the
+  kind of correction this section invites.)
 - **No prior Lean formalization known; formalized previously in another system:**
   May's theorem (Coq — Li, 2022) · Gibbard–Satterthwaite (Isabelle/HOL — Nipkow, 2008).
 - **Prior formalizations exist, including in Lean's neighborhood:** Arrow's theorem
